@@ -1,672 +1,1204 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  ============================================================
+  CONFIG (edit before publishing): search "CONFIG" in <script>
+  - Photo: keep "profile_pic_s.png" in the SAME folder as this file.
+    Use a 1200px+ square version for the sharpest result.
+  - Ratings: edit PLATFORMS and CAPS arrays in <script>.
+  - Career data: edit EXPERIENCE array in <script>.
+  - Map regions and years: edit REGIONS and JOURNEY in <script>.
+  ============================================================
+-->
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shankar Mohar | Your Paid Media Pro</title>
-  <meta name="description" content="Shankar Mohar is a Paid Media and Performance Marketing professional with 12+ years of experience across Google Ads, Meta, LinkedIn, analytics, automation and AI." />
-  <link rel="canonical" href="https://shankarmohar.com/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://shankarmohar.com/" />
-  <meta property="og:title" content="Shankar Mohar | Your Paid Media Pro" />
-  <meta property="og:description" content="12+ years turning paid media into measurable growth across Search, Shopping, Performance Max, Social, Video, Analytics and AI." />
-  <meta property="og:site_name" content="Shankar Mohar" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shankar Mohar | Your Paid Media Pro" />
-  <meta name="twitter:description" content="12+ years turning paid media into measurable growth across Search, Shopping, Performance Max, Social, Video, Analytics and AI." />
-
-  <meta name="theme-color" content="#0B1220" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Shankar Mohar",
-    "url": "https://shankarmohar.com/",
-    "jobTitle": "Paid Media Manager & Data Analytics and AI Solutions",
-    "email": "info@shankarmohar.com",
-    "description": "Performance marketing professional with 12+ years of experience in PPC management, analytics, and AI automation.",
-    "knowsAbout": ["Google Ads", "Meta Ads", "LinkedIn Ads", "Performance Marketing", "GA4", "Data Analytics", "AI Automation"]
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Shankar Mohar | Paid Media Manager · Google Ads, Meta & LinkedIn</title>
+<meta name="description" content="Shankar Mohar, Paid Media Manager with 12+ years across Google Ads, Meta Ads, LinkedIn ABM, GA4 tracking, and AI-driven reporting. Full portfolio and career journey." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy: '#0A3161', flagred: '#B22234', flagblue: '#2563EB' },
+    fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] }
+  }}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    font-family: 'Inter', system-ui, sans-serif; color: #334155; -webkit-font-smoothing: antialiased;
+    background: linear-gradient(180deg, #F0F7FF 0%, #DBEAFE 55%, #F7FAFF 100%);
+    background-attachment: fixed;
   }
-  </script>
+  h1,h2,h3,h4 { color: #0A3161; letter-spacing: -0.02em; }
+  #bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  main, header, section, footer { position: relative; z-index: 1; }
 
-  <link rel="stylesheet" href="styles.css" />
+  .card { background:#FFFFFF; border:1px solid rgba(10,49,97,0.12); border-radius:18px; box-shadow: 0 10px 30px -15px rgba(10,49,97,0.25); }
+  .glass { background: rgba(255,255,255,0.85); border:1px solid rgba(10,49,97,0.15); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius:18px; }
+  .stripe { height:4px; width:64px; border-radius:4px; background: linear-gradient(90deg, #B22234 0 33%, #fff 33% 66%, #0A3161 66%); margin-bottom:14px; }
+
+  .tilt { transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease; position: relative; }
+  .tilt::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.7), transparent 45%); opacity:0; transition: opacity .3s ease; }
+  .tilt:hover::after, .tilt.active::after { opacity:1; }
+  .tilt:hover, .tilt.active { box-shadow: 0 25px 50px -18px rgba(178,34,52,0.35); }
+
+  /* Photo: gentle float only (no rotation, so the image stays sharp) */
+  .photo-wrap { display:flex; justify-content:center; }
+  .frame-inner { animation: floatY 6s ease-in-out infinite; }
+  @keyframes floatY { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  .photo-frame { background: linear-gradient(145deg,#FFFFFF,#DBEAFE); border:3px solid #0A3161; box-shadow: 0 40px 70px -30px rgba(10,49,97,0.5), 0 0 0 6px rgba(178,34,52,0.9); }
+  .photo-img { image-rendering: -webkit-optimize-contrast; image-rendering: auto; }
+
+  /* Command center cards: fixed header, only the list scrolls */
+  .cmd-card { display:flex; flex-direction:column; height:360px; padding:20px; }
+  @media (min-width:640px) { .cmd-card { height:400px; } }
+  @media (min-width:1024px) { .cmd-card { height:440px; } }
+  .cmd-head { flex-shrink:0; padding-bottom:12px; margin-bottom:10px; border-bottom:1px solid #E0ECFB; }
+  .cmd-body { flex:1; min-height:0; overflow-y:auto; padding-right:6px; overscroll-behavior: contain; }
+  .cmd-body::-webkit-scrollbar { width:6px; }
+  .cmd-body::-webkit-scrollbar-thumb { background:#BFDBFE; border-radius:6px; }
+
+  .btn-primary { background:#B22234; color:#FFFFFF; font-weight:700; transition: transform .2s, box-shadow .2s, filter .2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(178,34,52,0.6); filter: brightness(1.05); }
+  .btn-navy { background:#0A3161; color:#FFFFFF; font-weight:700; transition: transform .2s, box-shadow .2s; }
+  .btn-navy:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(10,49,97,0.6); }
+  .btn-ghost { border:1px solid rgba(10,49,97,0.35); color:#0A3161; background:#FFFFFF; transition: background .2s, border-color .2s; }
+  .btn-ghost:hover { background:#DBEAFE; border-color:#2563EB; }
+
+  .metric { color:#B22234; font-weight:900; }
+  .metric-blue { color:#2563EB; font-weight:900; }
+  .reveal { opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  .bar-row + .bar-row { margin-top: 10px; }
+  .bar-track { height:6px; border-radius:999px; background:#E0ECFB; overflow:hidden; }
+  .bar-fill { height:100%; width:0; border-radius:inherit; background: linear-gradient(90deg,#B22234,#2563EB); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .score { font-weight:900; color:#B22234; font-variant-numeric: tabular-nums; font-size:13px; }
+
+  .pulse-dot::before { content:""; position:absolute; inset:-4px; border-radius:9999px; border:2px solid rgba(178,34,52,0.5); animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.95); opacity:.9; } 100% { transform: scale(1.4); opacity:0; } }
+  @keyframes pop { 0% { transform: scale(.6); opacity:0; } 70% { transform: scale(1.08); opacity:1; } 100% { transform: scale(1); } }
+  .pop { animation: pop .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  .check-draw { stroke-dasharray:60; stroke-dashoffset:60; animation: draw .7s .3s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+
+  /* Map */
+  #mapSvg { cursor: grab; touch-action: none; user-select: none; }
+  #mapSvg.dragging { cursor: grabbing; }
+  .land { fill:#E0ECFB; stroke:#93C5FD; stroke-width:.6; vector-effect: non-scaling-stroke; }
+  .land-in { fill:#FECACA; stroke:#B22234; stroke-width:.8; vector-effect: non-scaling-stroke; }
+  .land-na { fill:#BFDBFE; stroke:#0A3161; stroke-width:1; vector-effect: non-scaling-stroke; }
+  .pin-ring { transform-box: fill-box; transform-origin: center; animation: ring 2.2s ease-out infinite; }
+  @keyframes ring { 0% { transform: scale(.6); opacity:.9; } 100% { transform: scale(2.6); opacity:0; } }
+  .blink { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { opacity: .15; } }
+  .pin-label { font-family: Inter, sans-serif; font-weight: 800; fill: #0A3161; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .chip { border:1px solid rgba(10,49,97,0.25); background:#fff; color:#0A3161; font-weight:700; font-size:13px; padding:7px 13px; border-radius:999px; transition: all .2s; }
+  .chip:hover { border-color:#2563EB; background:#DBEAFE; }
+  .chip.active { background:#B22234; border-color:#B22234; color:#fff; }
+  .zoom-btn { width:36px; height:36px; border-radius:10px; background:#fff; border:1px solid rgba(10,49,97,0.25); color:#0A3161; font-weight:800; font-size:18px; }
+  .zoom-btn:hover { background:#DBEAFE; }
+  .stat { font-weight:900; font-size:2rem; color:#B22234; font-variant-numeric: tabular-nums; }
+
+  input, select, textarea { background:#FFFFFF; border:1px solid #BFDBFE; color:#0A3161; }
+  input::placeholder, textarea::placeholder { color:#94A3B8; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+
+  .todo { border:1.5px dashed #93C5FD; background:#EFF6FF; color:#1D4ED8; border-radius:12px; padding:10px 14px; font-size:13px; }
+  .tag { font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; background:#EFF6FF; color:#0A3161; border:1px solid #BFDBFE; }
+  details summary { list-style:none; cursor:pointer; }
+  details summary::-webkit-details-marker { display:none; }
+  details[open] .chev { transform: rotate(180deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .reveal { opacity:1; transform:none; }
+  }
+</style>
 </head>
-<body>
 
-  <!-- ========== NAVIGATION ========== -->
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="Shankar Mohar Home">
-        <span class="logo-mark" aria-hidden="true">SM</span>
-        <span class="logo-text">Shankar Mohar</span>
-      </a>
+<body class="min-h-screen">
+<canvas id="bg" aria-hidden="true"></canvas>
 
-      <div class="nav-links" id="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#stack" class="nav-link">Paid Media</a>
-        <a href="#results" class="nav-link">Results</a>
-        <a href="#timeline" class="nav-link">Experience</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </div>
-
-      <button class="nav-cta" id="nav-cta-btn" aria-label="Open enquiry form">Let's Talk</button>
-
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
+<!-- ========================= HEADER ========================= -->
+<header class="sticky top-0 z-40 px-4 md:px-8 py-3">
+  <nav class="glass max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <span class="w-9 h-9 rounded-lg flex items-center justify-center text-white font-extrabold text-sm" style="background: linear-gradient(135deg,#B22234 50%,#0A3161 50%);">SM</span>
+      <span class="font-semibold text-navy hidden sm:block">Shankar Mohar</span>
+    </a>
+    <div class="hidden xl:flex items-center gap-5 text-sm font-semibold text-body">
+      <a href="#command" class="hover:text-flagred transition">Command</a>
+      <a href="#impact" class="hover:text-flagred transition">Impact</a>
+      <a href="#map" class="hover:text-flagred transition">Footprint</a>
+      <a href="#offerings" class="hover:text-flagred transition">Services</a>
+      <a href="#case-studies" class="hover:text-flagred transition">Case Studies</a>
+      <a href="#journey" class="hover:text-flagred transition">Career Journey</a>
+      <a href="#skills" class="hover:text-flagred transition">Skills</a>
     </div>
-
-    <!-- Mobile menu -->
-    <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
-      <a href="#about" class="nav-mobile-link">About</a>
-      <a href="#stack" class="nav-mobile-link">Paid Media</a>
-      <a href="#results" class="nav-mobile-link">Results</a>
-      <a href="#timeline" class="nav-mobile-link">Experience</a>
-      <a href="#contact" class="nav-mobile-link">Contact</a>
-      <button class="btn-primary nav-mobile-cta" id="nav-mobile-cta-btn">Submit Your Query</button>
+    <div class="flex items-center gap-2">
+      <a id="callBtn" href="#" class="btn-ghost rounded-lg px-3 py-2 text-sm hidden md:inline-flex items-center gap-1">📞 Call</a>
+      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn-ghost rounded-lg px-3 py-2 text-sm hidden sm:inline-flex items-center gap-1">💬 WhatsApp</a>
+      <a href="#contact" class="btn-primary rounded-lg px-4 py-2 text-sm whitespace-nowrap">Book Audit</a>
     </div>
   </nav>
+</header>
 
-  <!-- ========== HERO ========== -->
-  <section class="hero" id="hero" aria-labelledby="hero-heading">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-content">
-      <h1 class="hero-name" id="hero-heading">Shankar Mohar</h1>
-      <p class="hero-tagline">Your Paid Media Pro</p>
-      <p class="hero-desc">12+ years turning paid media into measurable growth across Search, Shopping, Performance&nbsp;Max, Social, Video, Analytics and AI.</p>
+<main id="top">
 
-      <div class="hero-actions">
-        <!-- ACTION 1: WhatsApp -->
-        <a href="#" class="btn-primary hero-btn" id="wa-btn" aria-label="Contact Shankar on WhatsApp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Click to Connect
-        </a>
-
-        <!-- ACTION 2: View Page -->
-        <!-- CONFIG: viewPageUrl is set in SITE_CONFIG in script.js — change it there -->
-        <a href="#" class="btn-secondary hero-btn" id="view-btn" aria-label="View Shankar's work">
-          Click to View
-          <span class="btn-sub">Explore what I do.</span>
-        </a>
-
-        <!-- ACTION 3: Lead Form -->
-        <button class="btn-outline hero-btn" id="query-btn" aria-label="Submit a paid media enquiry">Submit Your Query</button>
-      </div>
+<!-- ============================== HERO ============================== -->
+<section class="max-w-7xl mx-auto px-5 md:px-8 pt-12 pb-10 md:pt-20 text-center">
+  <div class="reveal max-w-4xl mx-auto">
+    <span class="inline-flex items-center gap-2 glass px-3 py-1.5 text-xs font-bold text-navy mb-6">
+      <span class="relative w-2 h-2 rounded-full bg-flagred pulse-dot"></span>
+      Paid Media Manager · 12+ Years · Available Remote (US, Canada, India)
+    </span>
+    <p class="text-2xl md:text-3xl font-extrabold text-flagred tracking-tight mb-3">Shankar Mohar</p>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] text-navy">
+      Turn ad spend into <span class="text-flagred">predictable pipeline</span> and <span class="text-flagblue">revenue</span>.
+    </h1>
+    <p class="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">
+      I run Google Ads, Meta, and LinkedIn campaigns for B2B SaaS, high-ticket real estate, and e-commerce brands. Every campaign is built on clean conversion tracking, GA4 attribution, and automated reporting, so every dollar is accountable.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href="#contact" class="btn-primary rounded-xl px-6 py-3.5 text-base">Book a Free Ad Audit →</a>
+      <a href="#case-studies" class="btn-navy rounded-xl px-6 py-3.5 text-base">See Case Studies</a>
+      <a href="#journey" class="btn-ghost rounded-xl px-6 py-3.5 text-base">Career Journey</a>
     </div>
-  </section>
-
-  <!-- ========== METRICS STRIP ========== -->
-  <section class="metrics-strip" aria-labelledby="metrics-heading">
-    <h2 class="sr-only" id="metrics-heading">Key Achievements</h2>
-    <div class="metrics-inner">
-      <div class="metric-item">
-        <span class="metric-num" data-target="12" data-suffix="+">0</span>
-        <span class="metric-label">Years Experience</span>
-      </div>
-      <div class="metric-divider" aria-hidden="true"></div>
-      <div class="metric-item">
-        <span class="metric-num metric-dollar" data-target="3.28" data-suffix="M" data-prefix="$" data-decimal="2">0</span>
-        <span class="metric-label">Sales in 60 Days</span>
-      </div>
-      <div class="metric-divider" aria-hidden="true"></div>
-      <div class="metric-item">
-        <span class="metric-num" data-target="400" data-suffix="%">0</span>
-        <span class="metric-label">ROAS Achieved</span>
-      </div>
-      <div class="metric-divider" aria-hidden="true"></div>
-      <div class="metric-item">
-        <span class="metric-num" data-target="70" data-prefix="~" data-suffix="%">0</span>
-        <span class="metric-label">Research Time Reduced</span>
-      </div>
-      <div class="metric-divider" aria-hidden="true"></div>
-      <div class="metric-item">
-        <span class="metric-num" data-target="95" data-suffix="%+">0</span>
-        <span class="metric-label">Client Retention</span>
-      </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-navy">
+      <span>✓ Google Ads Certified</span><span>✓ GA4 Professional</span><span>✓ Managed $110K–$500K+/mo</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ========== PAID MEDIA STACK ========== -->
-  <section class="stack-section" id="stack" aria-labelledby="stack-heading">
-    <div class="section-wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="stack-heading">The Paid Media Stack</h2>
-        <p class="section-sub">Every channel. Every layer. One strategic view.</p>
+<!-- ============================ COMMAND CENTER ============================ -->
+<section id="command" class="max-w-7xl mx-auto px-5 md:px-8 pb-16">
+  <div class="reveal text-center mb-10">
+    <div class="stripe mx-auto"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Platform command center</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">Where I operate, and what I can build</h2>
+    <p class="mt-3 text-body">Ratings out of 10, based on hands-on delivery.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+    <!-- LEFT: ad platforms -->
+    <div class="lg:col-span-4 card cmd-card reveal" data-animate="platforms">
+      <div class="cmd-head">
+        <h3 class="font-bold text-lg">Ad platforms</h3>
+        <p class="text-xs text-body">Current command rating</p>
       </div>
-
-      <div class="stack-grid">
-        <div class="stack-category stack-primary">
-          <div class="stack-cat-label">Search</div>
-          <div class="stack-items">
-            <span class="stack-tag active">Google Search</span>
-            <span class="stack-tag">Microsoft Ads</span>
-          </div>
-        </div>
-
-        <div class="stack-category">
-          <div class="stack-cat-label">Shopping</div>
-          <div class="stack-items">
-            <span class="stack-tag active">Google Shopping</span>
-            <span class="stack-tag active">Performance Max</span>
-          </div>
-        </div>
-
-        <div class="stack-category">
-          <div class="stack-cat-label">Social</div>
-          <div class="stack-items">
-            <span class="stack-tag active">Meta</span>
-            <span class="stack-tag">Instagram</span>
-            <span class="stack-tag">LinkedIn</span>
-          </div>
-        </div>
-
-        <div class="stack-category">
-          <div class="stack-cat-label">Video</div>
-          <div class="stack-items">
-            <span class="stack-tag active">YouTube</span>
-            <span class="stack-tag">Video Advertising</span>
-          </div>
-        </div>
-
-        <div class="stack-category">
-          <div class="stack-cat-label">Remarketing</div>
-          <div class="stack-items">
-            <span class="stack-tag">Display</span>
-            <span class="stack-tag">Retargeting</span>
-          </div>
-        </div>
-
-        <div class="stack-category stack-analytics">
-          <div class="stack-cat-label">Analytics</div>
-          <div class="stack-items">
-            <span class="stack-tag active">GA4</span>
-            <span class="stack-tag active">GTM</span>
-            <span class="stack-tag">Looker Studio</span>
-            <span class="stack-tag">Attribution</span>
-          </div>
-        </div>
-
-        <div class="stack-category stack-ai">
-          <div class="stack-cat-label">Intelligence</div>
-          <div class="stack-items">
-            <span class="stack-tag active">AI Automation</span>
-            <span class="stack-tag">SQL Server</span>
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">Power BI</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="stack-note">Paid media is the engine. Analytics is the instrument panel. AI is what keeps it learning.</p>
+      <div id="platformList" class="cmd-body"></div>
     </div>
-  </section>
 
-  <!-- ========== HOW I THINK ========== -->
-  <section class="thinking-section" id="thinking" aria-labelledby="thinking-heading">
-    <div class="section-wrap">
-      <div class="thinking-layout">
-        <div class="thinking-left">
-          <h2 class="thinking-title" id="thinking-heading">Ads are the execution.<br>The thinking happens underneath.</h2>
-          <p class="thinking-body">Good paid media is not just about launching campaigns. It is about understanding what converts, where the funnel breaks, where money is being wasted, and where the next opportunity is.</p>
-          <p class="thinking-body">Campaigns are only part of the job. I care about what happens after the click.</p>
-        </div>
-
-        <div class="thinking-right" aria-label="Performance marketing funnel">
-          <div class="funnel">
-            <div class="funnel-step" data-step="1">
-              <div class="funnel-line"></div>
-              <div class="funnel-node">Business Goal</div>
-            </div>
-            <div class="funnel-step" data-step="2">
-              <div class="funnel-line"></div>
-              <div class="funnel-node">Data &amp; Strategy</div>
-            </div>
-            <div class="funnel-step" data-step="3">
-              <div class="funnel-line"></div>
-              <div class="funnel-node">Campaign Execution</div>
-            </div>
-            <div class="funnel-step" data-step="4">
-              <div class="funnel-line"></div>
-              <div class="funnel-node">Optimization</div>
-            </div>
-            <div class="funnel-step" data-step="5">
-              <div class="funnel-line"></div>
-              <div class="funnel-node">Attribution</div>
-            </div>
-            <div class="funnel-step funnel-end" data-step="6">
-              <div class="funnel-node funnel-node-growth">Growth</div>
+    <!-- CENTER: photo -->
+    <div class="lg:col-span-4 order-first lg:order-none photo-wrap">
+      <div class="w-full max-w-[300px] h-[360px] sm:h-[400px] lg:h-[440px] reveal flex items-center justify-center">
+        <div class="frame-inner photo-frame rounded-[28px] p-3 h-full w-full" id="headshotCard">
+          <div class="rounded-[20px] overflow-hidden h-full bg-sky-100 relative">
+            <img src="profile_pic_s.png" alt="Shankar Mohar, Paid Media Manager" decoding="async" class="photo-img w-full h-full object-cover" />
+            <div id="photoMissing" class="hidden absolute inset-0 flex items-center justify-center text-center p-6 text-sm text-navy bg-sky-50">
+              Photo not found. Keep <b class="mx-1">profile_pic_s.png</b> in the same folder as index.html.
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ========== RESULTS ========== -->
-  <section class="results-section" id="results" aria-labelledby="results-heading">
-    <div class="section-wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="results-heading">Results That Matter</h2>
-        <p class="section-sub">Numbers from real campaigns. Nothing fabricated.</p>
+    <!-- RIGHT: technical capabilities -->
+    <div class="lg:col-span-4 card cmd-card reveal" data-animate="caps">
+      <div class="cmd-head">
+        <h3 class="font-bold text-lg">Technical capabilities</h3>
+        <p class="text-xs text-body">Reporting, automation, and integrations</p>
       </div>
-
-      <div class="results-grid">
-        <article class="result-card result-hero-card">
-          <div class="result-value">$3.28M</div>
-          <div class="result-label">Sales generated in two months through high-intent paid campaigns</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:95%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">400%</div>
-          <div class="result-label">ROAS achieved through strategic Google Ads optimization</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:80%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">~70%</div>
-          <div class="result-label">Reduction in campaign research time via custom AI workflow</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:70%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">40%+</div>
-          <div class="result-label">Reduction in manual reporting through BI automation</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:72%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">95%+</div>
-          <div class="result-label">Client retention in current role at Edkent Media</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:95%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">35%</div>
-          <div class="result-label">Average conversion improvement through CRO and landing-page optimization</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:60%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">22%</div>
-          <div class="result-label">CPL improvement in a SaaS environment</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:45%"></div></div>
-        </article>
-
-        <article class="result-card">
-          <div class="result-value">28%</div>
-          <div class="result-label">Paid-search CTR improvement through restructuring</div>
-          <div class="result-bar"><div class="result-bar-fill" style="width:50%"></div></div>
-        </article>
-      </div>
-
-      <p class="results-note">Monthly budgets managed: <strong>$110K–$500K+</strong> across search, shopping, social and video.</p>
+      <div id="capList" class="cmd-body"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ========== CAREER EVOLUTION ========== -->
-  <section class="timeline-section" id="timeline" aria-labelledby="timeline-heading">
-    <div class="section-wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="timeline-heading">12+ Years of Evolution</h2>
-        <p class="section-sub">From executing campaigns to understanding the systems behind them.</p>
-      </div>
+<!-- ============================ IMPACT ============================ -->
+<section id="impact" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-10">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Measured impact</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">Results from my track record</h2>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="card p-6 tilt reveal border-t-4 border-t-flagred" data-tilt><p class="metric text-3xl">400%</p><p class="mt-2 text-sm">ROAS through Google Ads optimization</p></div>
+    <div class="card p-6 tilt reveal border-t-4 border-t-flagblue" data-tilt><p class="metric-blue text-3xl">$3.28M</p><p class="mt-2 text-sm">Sales in two months from high-intent paid campaigns</p></div>
+    <div class="card p-6 tilt reveal border-t-4 border-t-flagred" data-tilt><p class="metric text-3xl">+18%</p><p class="mt-2 text-sm">Average conversion rate lift across 35+ campaigns</p></div>
+    <div class="card p-6 tilt reveal border-t-4 border-t-flagblue" data-tilt><p class="metric-blue text-3xl">−70%</p><p class="mt-2 text-sm">Campaign research time with a custom AI tool</p></div>
+  </div>
+</section>
 
-      <div class="timeline">
-        <div class="timeline-item reveal-item">
-          <div class="timeline-year">2012–2015</div>
-          <div class="timeline-content">
-            <div class="timeline-phase">Paid Search &amp; SEO</div>
-            <div class="timeline-detail">Infinium Digital / Kilobytes Technologies — Built the foundation in paid search and organic strategy across early-stage digital campaigns.</div>
-          </div>
-        </div>
+<!-- ============================ GLOBAL FOOTPRINT MAP ============================ -->
+<section id="map" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-8 max-w-3xl">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Global footprint</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">From Mumbai to Canada, now serving the USA</h2>
+    <p class="mt-3 text-body">The route starts in Mumbai, moves to Canada, then to US cities. Drag the map to explore, or pick a region below.</p>
+  </div>
 
-        <div class="timeline-item reveal-item">
-          <div class="timeline-year">2015–2017</div>
-          <div class="timeline-content">
-            <div class="timeline-phase">Performance Marketing</div>
-            <div class="timeline-detail">AdoROI Tech Ventures — Expanded into performance marketing, lead generation, and multi-channel campaign management.</div>
-          </div>
-        </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 reveal">
+    <div class="card p-5"><p class="text-xs font-bold uppercase tracking-widest text-body">India · Mumbai</p><p class="stat mt-1" id="statIndia">0</p><p class="text-xs text-body mt-1">Years · 2013 – 2021</p></div>
+    <div class="card p-5"><p class="text-xs font-bold uppercase tracking-widest text-body">Canada · Ontario & more</p><p class="stat mt-1" id="statCanada">0</p><p class="text-xs text-body mt-1">Years · 2021 – Present</p></div>
+    <div class="card p-5"><p class="text-xs font-bold uppercase tracking-widest text-body">USA · Cities</p><p class="stat mt-1" id="statUS">0</p><p class="text-xs text-body mt-1">Years · 2021 – Present</p></div>
+  </div>
 
-        <div class="timeline-item reveal-item">
-          <div class="timeline-year">2017–2019</div>
-          <div class="timeline-content">
-            <div class="timeline-phase">Paid Media &amp; CRO</div>
-            <div class="timeline-detail">Paradigm Realty — Specialized in real estate paid media, landing page optimization, and conversion rate improvement.</div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal-item">
-          <div class="timeline-year">2019–2021</div>
-          <div class="timeline-content">
-            <div class="timeline-phase">Paid Media Management</div>
-            <div class="timeline-detail">Coscom — Took ownership of full paid media strategy across multiple channels including search, display, and social.</div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal-item">
-          <div class="timeline-year">2021–Now</div>
-          <div class="timeline-content">
-            <div class="timeline-phase">Data Analytics + AI Solutions</div>
-            <div class="timeline-detail">Edkent Media — Leading paid media and data analytics while building internal AI automation workflows that reduce research time and reporting overhead.</div>
-          </div>
-        </div>
+  <div class="card p-3 md:p-5 reveal overflow-hidden">
+    <div class="relative">
+      <svg id="mapSvg" viewBox="0 0 1000 500" class="w-full h-auto" role="img" aria-label="Career footprint map from India to Canada and the USA">
+        <rect x="0" y="0" width="1000" height="500" fill="#F0F7FF" rx="14"></rect>
+        <g id="mapG">
+          <g id="landG"></g>
+          <g id="routeG"></g>
+          <g id="pinG"></g>
+        </g>
+      </svg>
+      <div class="absolute top-3 right-3 flex flex-col gap-2">
+        <button id="zoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+        <button id="zoomOut" class="zoom-btn" aria-label="Zoom out">−</button>
+        <button id="zoomReset" class="zoom-btn text-xs" aria-label="Reset view">↺</button>
       </div>
     </div>
-  </section>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+      <div class="flex flex-wrap gap-2" id="chipRow"></div>
+      <span class="text-xs text-body">Map is stylized. Region markers are approximate.</span>
+    </div>
+    <div id="regionDetail" class="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm min-h-[64px]">
+      <span class="text-body">Select a region above to see its details.</span>
+    </div>
+  </div>
+</section>
 
-  <!-- ========== ABOUT ========== -->
-  <section class="about-section" id="about" aria-labelledby="about-heading">
-    <div class="section-wrap">
-      <div class="about-layout">
-        <div class="about-left">
-          <div class="about-avatar" aria-hidden="true">
-            <div class="avatar-initials">SM</div>
-          </div>
-        </div>
-        <div class="about-right">
-          <h2 class="about-title" id="about-heading">More than a media buyer.</h2>
-          <p class="about-body">With 12+ years across paid search, performance marketing, CRO, analytics and AI-driven automation, I've learned that campaign performance rarely comes from one optimization. It comes from understanding the entire journey — from the first click to the final business outcome.</p>
-          <p class="about-body">I currently work at Edkent Media as Paid Media Manager and Data Analytics &amp; AI Solutions lead, managing multi-channel paid media programs, building internal automation tools, and helping clients understand what their data actually means for their business.</p>
-          <p class="about-body">Paid media first. Data underneath. Business outcomes at the end.</p>
+<!-- ============================ ABOUT ============================ -->
+<section id="about" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5 reveal">
+      <div class="stripe"></div>
+      <p class="text-flagred text-sm font-bold uppercase tracking-widest">About me</p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">12+ years in performance marketing, from agency work to in-house AI tooling</h2>
+    </div>
+    <div class="lg:col-span-7 reveal space-y-4 text-base leading-relaxed">
+      <p>I started in paid search and SEO in 2013, working with 25+ small business and enterprise clients. Over time I moved into full-funnel paid media, managing $110K to $500K+ in monthly budgets across B2B SaaS, premium real estate, and e-commerce.</p>
+      <p>My focus is the link between spend and revenue. I build conversion tracking in GTM and GA4, reconcile platform data against CRM outcomes, and cut manual reporting time with automated Looker Studio dashboards and AI-assisted analysis.</p>
+      <p>I work well across US, Canadian, and Indian time zones (EST, PST, CET, IST), and I have led remote and cross-functional teams for most of my career.</p>
+    </div>
+  </div>
+</section>
 
-          <div class="about-tags" aria-label="Core expertise areas">
-            <span class="about-tag">Google Ads</span>
-            <span class="about-tag">Meta Ads</span>
-            <span class="about-tag">LinkedIn Ads</span>
-            <span class="about-tag">GA4 / GTM</span>
-            <span class="about-tag">Looker Studio</span>
-            <span class="about-tag">SQL Server</span>
-            <span class="about-tag">Python</span>
-            <span class="about-tag">AI Automation</span>
-          </div>
-        </div>
+<!-- ============================ OFFERINGS ============================ -->
+<section id="offerings" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-10 max-w-2xl">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Services</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">What I deliver for growth teams</h2>
+  </div>
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">🔎</div><h3 class="text-xl font-bold mb-2">Google Ads</h3><p class="text-sm leading-relaxed">Search, Performance Max, Display, Shopping, and YouTube. Keyword architecture, bid strategy, budget allocation, and ROAS and CAC optimization.</p></article>
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">📣</div><h3 class="text-xl font-bold mb-2">Meta Ads</h3><p class="text-sm leading-relaxed">Facebook and Instagram prospecting and retargeting, creative testing, and audience structure built around lead and sales goals.</p></article>
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">🎯</div><h3 class="text-xl font-bold mb-2">LinkedIn ABM</h3><p class="text-sm leading-relaxed">B2B targeting by job title, seniority, and industry for pipeline generation, with lead quality checked against CRM outcomes.</p></article>
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">🩺</div><h3 class="text-xl font-bold mb-2">Performance Audits</h3><p class="text-sm leading-relaxed">Account reviews covering wasted spend, structure, bidding, and landing page friction, with a prioritized 30-day action plan.</p></article>
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">🧭</div><h3 class="text-xl font-bold mb-2">Conversion Tracking & GA4</h3><p class="text-sm leading-relaxed">GTM and GA4 setup, conversion QA, and cross-platform attribution, so reported revenue matches your source of truth.</p></article>
+    <article class="card p-7 tilt reveal" data-tilt><div class="text-3xl mb-4">📊</div><h3 class="text-xl font-bold mb-2">Looker Studio Reporting</h3><p class="text-sm leading-relaxed">Automated client dashboards that cut manual reporting time by 60%+ and keep stakeholders working from the same numbers.</p></article>
+  </div>
+</section>
+
+<!-- ========================= CASE STUDIES ========================= -->
+<section id="case-studies" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-10">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Campaign highlights</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">Click any card to see the challenge, strategy, and results</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6" id="caseGrid"></div>
+</section>
+
+<!-- ============================ CAREER JOURNEY ============================ -->
+<section id="journey" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-10 max-w-3xl">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Career journey</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">Employer by employer</h2>
+    <p class="mt-3 text-body">Each role covers scope, key achievements, and the people I worked with. Open a card to read more.</p>
+  </div>
+  <div id="journeyList" class="space-y-6"></div>
+</section>
+
+<!-- ============================ SKILLS / CREDENTIALS ============================ -->
+<section id="skills" class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+  <div class="reveal mb-10">
+    <div class="stripe"></div>
+    <p class="text-flagred text-sm font-bold uppercase tracking-widest">Full portfolio</p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-2">Skills, tools, and certifications</h2>
+  </div>
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">Paid Media & Advertising</h3><div class="flex flex-wrap gap-2" data-tags='["Google Ads (Search, Display, Shopping, Video)","Meta / Facebook & Instagram Ads","LinkedIn B2B Targeting","Microsoft Advertising","YouTube Ads","TikTok Ads","Campaign Scaling","Bid Strategy & Budget Allocation"]'></div></div>
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">Analytics & Reporting</h3><div class="flex flex-wrap gap-2" data-tags='["GA4","Google Tag Manager","Looker Studio","Power BI","Attribution Modeling","Microsoft Clarity","Search Console","A/B Testing"]'></div></div>
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">Conversion & CRO</h3><div class="flex flex-wrap gap-2" data-tags='["Conversion Rate Optimization","Landing Page Optimization","ROAS Optimization","Lead Quality & Funnel Analysis","Hotjar","Unbounce"]'></div></div>
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">AI & Automation</h3><div class="flex flex-wrap gap-2" data-tags='["AI-Driven Campaign Optimization","Google AI Studio","ChatGPT","Gemini","Automated Reporting Workflows","Predictive Analytics","Python Scripting"]'></div></div>
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">CRM & Productivity</h3><div class="flex flex-wrap gap-2" data-tags='["HubSpot","Salesforce","Pipedrive","NetSuite","Shopify","Advanced Excel / VBA","Google Sheets","WordPress"]'></div></div>
+    <div class="card p-6 reveal"><h3 class="font-bold mb-4">SEO Tools</h3><div class="flex flex-wrap gap-2" data-tags='["SEMrush","Ahrefs","Screaming Frog","Yoast SEO","Google Search Console"]'></div></div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-6 mt-6">
+    <div class="card p-6 reveal">
+      <h3 class="font-bold mb-4">Certifications & Training</h3>
+      <ul class="space-y-2 text-sm">
+        <li class="flex justify-between gap-4"><span>SQL Server for Data Analysis</span><span class="text-body/70">2026</span></li>
+        <li class="flex justify-between gap-4"><span>Claude Design & Marketing 101</span><span class="text-body/70">2026</span></li>
+        <li class="flex justify-between gap-4"><span>Advanced Excel, Power BI & AI Tools Workshop</span><span class="text-body/70">2025</span></li>
+        <li class="flex justify-between gap-4"><span>Google Ads Certification (Search, Display, Video, Shopping)</span><span class="text-body/70">2025</span></li>
+        <li class="flex justify-between gap-4"><span>Google Analytics 4 Professional Certification</span><span class="text-body/70">2024</span></li>
+        <li class="flex justify-between gap-4"><span>Profitable Amazon PPC & LinkedIn Marketing Certification</span><span class="text-body/70">2024</span></li>
+        <li class="flex justify-between gap-4"><span>YouTube, Bing & TikTok Marketing Certifications</span><span class="text-body/70">2024</span></li>
+        <li class="flex justify-between gap-4"><span>Amazon PPC Advertising Certification</span><span class="text-body/70">2023</span></li>
+        <li class="flex justify-between gap-4"><span>Fundamentals of Google Tag Manager</span><span class="text-body/70">2023</span></li>
+        <li class="flex justify-between gap-4"><span>Google Ads & Google Analytics Certifications</span><span class="text-body/70">2015–2023</span></li>
+      </ul>
+    </div>
+    <div class="card p-6 reveal">
+      <h3 class="font-bold mb-4">Education, Languages & Availability</h3>
+      <p class="text-sm"><span class="font-bold text-navy">Education:</span> Bachelor of Science in Computer Science, Lala Lajpat Rai College of Commerce and Economics, Mumbai</p>
+      <p class="text-sm mt-3"><span class="font-bold text-navy">Languages:</span> English (Professional Fluency), Hindi (Native), Marathi (Native)</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>✓ Open to remote roles with US and Canadian teams</li>
+        <li>✓ Comfortable across Eastern, Pacific, and Indian time zones</li>
+        <li>✓ Available for immediate engagement and project start</li>
+        <li>✓ Experienced with asynchronous, distributed team workflows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT / LEAD FORM ============================ -->
+<section id="contact" class="max-w-7xl mx-auto px-5 md:px-8 py-20">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5 reveal">
+      <div class="stripe"></div>
+      <p class="text-flagred text-sm font-bold uppercase tracking-widest">Get started</p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">Request a free strategy session</h2>
+      <p class="mt-4 text-body leading-relaxed">Share your monthly budget and goals, and I'll reply with a clear view of where your spend can work harder.</p>
+      <div class="mt-8 grid gap-3">
+        <a id="emailBtn" href="#" class="card px-5 py-4 flex items-center gap-3 hover:border-flagred transition">✉️ <span class="text-navy font-bold" id="emailText"></span></a>
+        <a id="callBtn2" href="#" class="card px-5 py-4 flex items-center gap-3 hover:border-flagred transition">📞 <span class="text-navy font-bold">Call directly</span></a>
+        <a id="waBtn2" href="#" target="_blank" rel="noopener" class="card px-5 py-4 flex items-center gap-3 hover:border-flagblue transition">💬 <span class="text-navy font-bold">Chat on WhatsApp</span></a>
       </div>
     </div>
-  </section>
 
-  <!-- ========== WHY WORK WITH ME ========== -->
-  <section class="why-section" id="why" aria-labelledby="why-heading">
-    <div class="section-wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="why-heading">Why work with me</h2>
-      </div>
-
-      <div class="why-grid">
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3 class="why-title">Performance First</h3>
-          <p class="why-body">Every decision comes back to measurable business impact — not vanity metrics or platform ego.</p>
+    <div class="lg:col-span-7 card p-6 md:p-8 reveal relative overflow-hidden" id="formWrap">
+      <form id="leadForm" novalidate class="grid md:grid-cols-2 gap-4">
+        <input type="hidden" name="access_key" value="09ded813-68e1-473d-b86e-988c262df448" />
+		<input type="hidden" name="subject" value="New Ad Audit Request - Shankar Mohar Portfolio" />
+		<input type="hidden" name="from_name" value="Shankar Mohar Portfolio" />
+        <div><label for="name" class="block text-xs font-bold text-navy mb-1.5">Name *</label><input id="name" name="name" type="text" required class="w-full rounded-lg px-4 py-3 text-sm" placeholder="Jane Doe" /></div>
+        <div><label for="email" class="block text-xs font-bold text-navy mb-1.5">Work Email *</label><input id="email" name="email" type="email" required class="w-full rounded-lg px-4 py-3 text-sm" placeholder="jane@company.com" /></div>
+        <div>
+          <label for="budget" class="block text-xs font-bold text-navy mb-1.5">Monthly Ad Budget</label>
+          <select id="budget" name="monthly_ad_budget" class="w-full rounded-lg px-4 py-3 text-sm">
+            <option>Under $5K</option><option>$5K – $15K</option><option>$15K – $50K</option><option>$50K – $150K</option><option>$150K+</option>
+          </select>
         </div>
-
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          </div>
-          <h3 class="why-title">Data Before Assumption</h3>
-          <p class="why-body">I don't optimize on gut feeling. Attribution, tracking, and analytics come first — always.</p>
+        <div>
+          <label for="service" class="block text-xs font-bold text-navy mb-1.5">Service Needed</label>
+          <select id="service" name="service_needed" class="w-full rounded-lg px-4 py-3 text-sm">
+            <option>Google Ads</option><option>Meta Ads</option><option>LinkedIn ABM</option><option>Performance Audit</option><option>Conversion Tracking / GA4</option><option>Looker Studio Reporting</option>
+          </select>
         </div>
-
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
-          </div>
-          <h3 class="why-title">Full-Funnel Thinking</h3>
-          <p class="why-body">Click to conversion to revenue. I look at the whole system, not just the ad account.</p>
+        <div class="md:col-span-2"><label for="message" class="block text-xs font-bold text-navy mb-1.5">Message</label><textarea id="message" name="message" rows="4" class="w-full rounded-lg px-4 py-3 text-sm" placeholder="Tell me about your goals, current channels, and CPA or ROAS targets."></textarea></div>
+        <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 mt-2">
+          <button id="submitBtn" type="submit" class="btn-primary rounded-xl px-7 py-3.5 text-base">Send Strategy Request →</button>
+          <p id="formError" class="text-sm text-red-600 hidden">Something went wrong. Please try again or message me on WhatsApp.</p>
         </div>
-
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3 class="why-title">Automation Minded</h3>
-          <p class="why-body">Manual work that can be automated, is automated. More time on strategy; less on spreadsheets.</p>
+      </form>
+      <div id="thankYou" class="absolute inset-0 hidden flex-col items-center justify-center text-center p-8 bg-white/95 backdrop-blur-sm">
+        <div class="pop w-20 h-20 rounded-full bg-red-50 border-2 border-flagred flex items-center justify-center">
+          <svg viewBox="0 0 52 52" class="w-12 h-12"><path class="check-draw" fill="none" stroke="#B22234" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M14 27 l8 8 l16 -16"/></svg>
         </div>
-
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3 class="why-title">AI-Enabled</h3>
-          <p class="why-body">Using AI as a genuine workflow tool — not a buzzword — to compress research, reporting, and optimization cycles.</p>
-        </div>
-
-        <div class="why-card reveal-item">
-          <div class="why-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <h3 class="why-title">Senior Ownership</h3>
-          <p class="why-body">12+ years means I've seen what goes wrong. You get senior-level thinking applied to every campaign, every day.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CERTIFICATIONS ========== -->
-  <section class="certs-section" aria-labelledby="certs-heading">
-    <div class="section-wrap">
-      <h2 class="section-title" id="certs-heading">Continuous Learning</h2>
-      <p class="section-sub">Verified certifications and professional development.</p>
-
-      <div class="certs-list">
-        <div class="cert-group">
-          <div class="cert-year">2026</div>
-          <div class="cert-items">
-            <span class="cert-item">SQL Server for Data Analysis</span>
-            <span class="cert-item">Claude Design &amp; Marketing 101</span>
-          </div>
-        </div>
-        <div class="cert-group">
-          <div class="cert-year">2025</div>
-          <div class="cert-items">
-            <span class="cert-item">Advanced Excel, Power BI &amp; AI Tools Workshop</span>
-            <span class="cert-item">Google Ads Certification — Search, Display, Video, Shopping</span>
-          </div>
-        </div>
-        <div class="cert-group">
-          <div class="cert-year">2024</div>
-          <div class="cert-items">
-            <span class="cert-item">GA4 Professional Certification</span>
-            <span class="cert-item">Profitable Amazon PPC &amp; LinkedIn Marketing</span>
-            <span class="cert-item">YouTube, Bing &amp; TikTok Marketing</span>
-          </div>
-        </div>
-        <div class="cert-group">
-          <div class="cert-year">2023</div>
-          <div class="cert-items">
-            <span class="cert-item">Amazon PPC Advertising</span>
-            <span class="cert-item">Fundamentals of Google Tag Manager</span>
-          </div>
-        </div>
-        <div class="cert-group">
-          <div class="cert-year">2015–2023</div>
-          <div class="cert-items">
-            <span class="cert-item">Google Ads &amp; Google Analytics Certifications</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FINAL CTA ========== -->
-  <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-    <div class="section-wrap">
-      <div class="contact-inner">
-        <h2 class="contact-title" id="contact-heading">Have a paid media problem to solve?</h2>
-        <p class="contact-sub">Tell me what you're trying to achieve, what you've tried so far, and where you want to take it.</p>
-
-        <div class="contact-actions">
-          <a href="#" class="btn-primary btn-large" id="contact-wa-btn" aria-label="Contact on WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Click to Connect
-          </a>
-          <button class="btn-outline btn-large" id="contact-query-btn">Submit Your Query</button>
-        </div>
-
-        <p class="contact-email">Or email: <a href="mailto:info@shankarmohar.com" class="contact-email-link">info@shankarmohar.com</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <span class="footer-logo">Shankar Mohar</span>
-        <span class="footer-tag">Your Paid Media Pro</span>
-      </div>
-      <div class="footer-right">
-        <a href="https://www.linkedin.com/in/shankarmohar/" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="LinkedIn profile">LinkedIn</a>
-        <!-- CONFIG: resumeUrl is set in SITE_CONFIG in script.js -->
-        <a href="#" class="footer-link" id="footer-resume-link" target="_blank" rel="noopener noreferrer" aria-label="View resume">Resume</a>
-        <a href="mailto:info@shankarmohar.com" class="footer-link">Email</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span id="footer-year"></span> Shankar Mohar. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- ========== ENQUIRY MODAL ========== -->
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal" id="modal">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modal-title">Submit Your Query</h2>
-        <p class="modal-subtitle">Tell me about your paid media goals and I'll get back to you.</p>
-        <button class="modal-close" id="modal-close" aria-label="Close enquiry form">&times;</button>
-      </div>
-
-      <div class="modal-body" id="modal-body">
-        <!-- SUCCESS STATE -->
-        <div class="form-success" id="form-success" aria-live="polite" hidden>
-          <div class="success-icon" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0A66C2" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
-          </div>
-          <h3 class="success-title">Thank you.</h3>
-          <p class="success-msg">Your enquiry has been received. I'll review the details and get back to you as soon as possible.</p>
-          <button class="btn-secondary" id="form-reset-btn">Send Another Query</button>
-        </div>
-
-        <!-- ERROR STATE -->
-        <div class="form-error-state" id="form-error-state" aria-live="polite" hidden>
-          <div class="error-icon" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          </div>
-          <h3 class="error-title">Something went wrong.</h3>
-          <p class="error-msg">Something went wrong while sending your enquiry. Please try again or contact me directly on WhatsApp.</p>
-          <div class="error-actions">
-            <button class="btn-secondary" id="form-retry-btn">Try Again</button>
-            <a href="#" class="btn-outline" id="error-wa-btn">WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- FORM -->
-        <form class="enquiry-form" id="enquiry-form" novalidate autocomplete="on">
-          <!-- Honeypot spam protection -->
-          <div class="form-honeypot" aria-hidden="true">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="f-name">Full Name <span class="required" aria-label="required">*</span></label>
-              <input class="form-input" type="text" id="f-name" name="name" placeholder="Your full name" required autocomplete="name" />
-              <span class="form-error" id="f-name-err" role="alert"></span>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="f-phone">Phone Number <span class="required" aria-label="required">*</span></label>
-              <input class="form-input" type="tel" id="f-phone" name="phone" placeholder="+1 555 000 0000" required autocomplete="tel" />
-              <span class="form-error" id="f-phone-err" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="f-email">Email Address <span class="required" aria-label="required">*</span></label>
-              <input class="form-input" type="email" id="f-email" name="email" placeholder="you@company.com" required autocomplete="email" />
-              <span class="form-error" id="f-email-err" role="alert"></span>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="f-website">Website / Domain</label>
-              <input class="form-input" type="url" id="f-website" name="website" placeholder="https://yoursite.com" autocomplete="url" />
-              <span class="form-error" id="f-website-err" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="f-goal">What are you trying to achieve? <span class="required" aria-label="required">*</span></label>
-            <textarea class="form-input form-textarea" id="f-goal" name="goal" placeholder="Describe your paid media goal — more leads, better ROAS, launching a new channel…" required rows="3"></textarea>
-            <span class="form-error" id="f-goal-err" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Which channel are you interested in? <span class="required" aria-label="required">*</span></label>
-            <div class="channel-grid" id="channel-grid" role="group" aria-label="Select paid advertising channels">
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Google Search" /><span>Google Search</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Performance Max" /><span>Performance Max</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Google Shopping" /><span>Google Shopping</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="YouTube / Video" /><span>YouTube / Video</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Meta / Instagram" /><span>Meta / Instagram</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="LinkedIn" /><span>LinkedIn</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Microsoft Ads" /><span>Microsoft Ads</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Multiple Channels" /><span>Multiple Channels</span></label>
-              <label class="channel-opt"><input type="checkbox" name="channels" value="Not Sure Yet" /><span>Not Sure Yet</span></label>
-            </div>
-            <span class="form-error" id="f-channels-err" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="f-budget">Monthly Advertising Budget <span class="required" aria-label="required">*</span></label>
-            <select class="form-input form-select" id="f-budget" name="budget" required>
-              <option value="" disabled selected>Select your monthly budget</option>
-              <option value="Under $2,000">Under $2,000</option>
-              <option value="$2,000–$5,000">$2,000–$5,000</option>
-              <option value="$5,000–$10,000">$5,000–$10,000</option>
-              <option value="$10,000–$25,000">$10,000–$25,000</option>
-              <option value="$25,000–$50,000">$25,000–$50,000</option>
-              <option value="$50,000+">$50,000+</option>
-              <option value="Custom Budget">Custom Budget</option>
-              <option value="Not Sure Yet">Not Sure Yet</option>
-            </select>
-            <span class="form-error" id="f-budget-err" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="f-message">Additional Requirements</label>
-            <textarea class="form-input form-textarea" id="f-message" name="message" placeholder="Anything else you'd like to share — current challenges, what you've tried, your timeline…" rows="3"></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary btn-submit" id="form-submit-btn">
-            <span class="btn-submit-text">Send Enquiry</span>
-            <span class="btn-submit-loading" hidden aria-hidden="true">Sending…</span>
-          </button>
-
-          <p class="form-privacy">Your details are used only to respond to your enquiry.</p>
-        </form>
+        <h3 class="text-2xl font-bold mt-6">Thank You!</h3>
+        <p class="mt-2 text-body max-w-sm">Your strategy request has been sent directly to my inbox. I'll respond within one business day.</p>
+        <button id="resetForm" class="btn-ghost rounded-lg px-5 py-2.5 text-sm mt-6">Send another request</button>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Screen-reader utility -->
-  <div class="sr-only" aria-live="polite" id="sr-announce"></div>
+<footer class="max-w-7xl mx-auto px-5 md:px-8 py-10 text-sm text-body border-t border-blue-200 flex flex-col md:flex-row justify-between gap-3">
+  <p>© <span id="year"></span> Shankar Mohar · Paid Media Manager · Data Analytics & AI Solutions</p>
+  <p>Built for fast, accessible viewing on any device.</p>
+</footer>
+</main>
 
-  <script src="script.js"></script>
+<!-- ======================= CASE STUDY MODAL ======================= -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/40 backdrop-blur-sm opacity-0" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="modalPanel" class="card w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 md:p-8 relative border-t-4 border-t-flagred">
+    <button id="modalClose" class="absolute top-4 right-4 btn-ghost rounded-lg px-3 py-1.5 text-sm" aria-label="Close">✕</button>
+    <p id="modalKicker" class="text-flagred text-xs font-bold uppercase tracking-widest"></p>
+    <h3 id="modalTitle" class="text-2xl font-bold mt-2 pr-12"></h3>
+    <div class="mt-6 space-y-5" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG: verify and edit before publishing.
+   - FormSubmit sends leads to this address. The first submission triggers
+     a one-time verification email. Confirm it, then test the form.
+   - whatsapp: country code + number, digits only (e.g. 9198XXXXXXXX).
+   ===================================================================== */
+const CONFIG = {
+  email: 'info@shankarmohar.com',      // <-- verify/edit your exact email ID
+  whatsapp: '91XXXXXXXXXX',            // <-- your WhatsApp number (digits only, with country code)
+  phone: '+91XXXXXXXXXX',              // <-- your phone number for tel: links
+  formEndpoint: 'https://api.web3forms.com/submit',
+  accessKey: '09ded813-68e1-473d-b86e-988c262df448'
+};
+
+/* =====================================================================
+   RATINGS (out of 10). Order is kept as provided.
+   ===================================================================== */
+const PLATFORMS = [
+  { name: 'Google Ads',                       score: 9.6 },
+  { name: 'Meta Ads',                         score: 9.2 },
+  { name: 'LinkedIn Ads',                     score: 8.4 },
+  { name: 'Microsoft Advertising (Bing)',     score: 8.0 },
+  { name: 'Pinterest Ads',                    score: 7.3 },
+  { name: 'Amazon Ads',                       score: 7.2 },
+  { name: 'Reddit Ads',                       score: 7.1 },
+  { name: 'DV360 & Search Ads 360',           score: 6.8 },
+  { name: 'Programmatic & Native Ads',        score: 6.5 },
+  { name: 'TikTok Ads',                       score: 6.4 },
+  { name: 'Other platforms',                  score: 6.1 }
+];
+
+const CAPS = [
+  { name: 'GA4 & Google Tag Manager Tracking',        score: 9.5 },
+  { name: 'Reporting & Data Analytics',               score: 9.4 },
+  { name: 'AI Training & Enablement',                 score: 8.7 },
+  { name: 'AI Automation & Workflows',                score: 8.4 },
+  { name: 'Custom Conversion Tracking',               score: 8.2 },
+  { name: 'Google Ads Scripts',                       score: 8.0 },
+  { name: 'Landing Page Strategy & Wireframing',      score: 8.0 },
+  { name: 'Salesforce & HubSpot Integrations',        score: 7.8 },
+  { name: 'Power BI & SQL Data Analysis',             score: 7.3 },
+  { name: 'AI Prompt Engineering',                    score: 7.0 },
+  { name: 'Other capabilities',                       score: 8.8 }
+];
+
+/* =====================================================================
+   MAP: start dates drive the years shown on the map.
+   ===================================================================== */
+const JOURNEY = {
+  india:  { start: '2013-03-01', end: '2021-03-01' },
+  canada: { start: '2021-03-01', end: null }   // null = present
+};
+const REGIONS = [
+  { id: 'ontario', name: 'Ontario',          cities: 'Toronto · Markham', lon: -80.5,  lat: 44.0,  cls: 'ca', start: JOURNEY.canada.start },
+  { id: 'bc',      name: 'British Columbia', cities: 'Province',          lon: -123.5, lat: 50.0,  cls: 'ca', start: JOURNEY.canada.start },
+  { id: 'ab',      name: 'Alberta',          cities: 'Province',          lon: -114.5, lat: 53.5,  cls: 'ca', start: JOURNEY.canada.start },
+  { id: 'sk',      name: 'Saskatchewan',     cities: 'Province',          lon: -106.5, lat: 52.5,  cls: 'ca', start: JOURNEY.canada.start },
+  { id: 'qc',      name: 'Quebec',           cities: 'Province',          lon: -71.5,  lat: 52.0,  cls: 'ca', start: JOURNEY.canada.start },
+  { id: 'ny',      name: 'New York',         cities: 'USA',               lon: -74.0,  lat: 40.71, cls: 'us', start: JOURNEY.canada.start },
+  { id: 'detroit', name: 'Detroit',          cities: 'USA',               lon: -83.05, lat: 42.33, cls: 'us', start: JOURNEY.canada.start },
+  { id: 'atlanta', name: 'Atlanta',          cities: 'USA',               lon: -84.39, lat: 33.75, cls: 'us', start: JOURNEY.canada.start }
+];
+
+/* =====================================================================
+   CASE STUDIES (modal: Challenge -> Strategy -> Results)
+   ===================================================================== */
+const CASES = [
+  {
+    kicker: 'Agency · Google Ads', title: 'Achieved 400% ROAS through Google Ads optimization',
+    teaser: 'Strategic campaign optimization for agency clients, well above industry benchmarks.',
+    metric: '400% ROAS', metricLabel: 'Google Ads',
+    challenge: 'Managing 10+ client accounts at once, with volatile performance and uneven spend across campaigns.',
+    strategy: 'Structured campaign optimization across accounts, backed by A/B testing and ROI audits.',
+    results: ['400% ROAS on Google Ads, well above industry benchmarks', 'Campaign efficiency up 35%', '100% SLA compliance across 10+ concurrent campaigns']
+  },
+  {
+    kicker: 'Real Estate · Lead Generation', title: '$3.28M in sales within two months',
+    teaser: 'High-intent campaigns for premium real estate projects, with lead nurturing and remarketing.',
+    metric: '$3.28M', metricLabel: 'Sales in 2 months',
+    challenge: 'Generate high-intent buyers for premium projects and turn site-visit interest into closed sales.',
+    strategy: 'Location-based targeting around project sites, continuous bid and creative optimization, and tighter follow-up and remarketing.',
+    results: ['$3.28M in sales within two months', '120+ qualified site visits in a single month, a new company record', 'Cost per site visit down 35% while volume scaled']
+  },
+  {
+    kicker: 'B2B SaaS · Performance', title: 'Cut cost per lead by 22% without losing quality',
+    teaser: 'Lead generation for B2B SaaS, balancing cost per lead against lead quality and CAC.',
+    metric: '−22%', metricLabel: 'Cost per lead',
+    challenge: 'Scale lead volume for B2B SaaS products while keeping CAC efficient and lead quality high.',
+    strategy: 'Budget accountability across Google and Meta, cross-channel attribution, and retargeting to lift assisted conversions.',
+    results: ['Cost per lead reduced by 22% with lead quality maintained', 'Campaigns scaled without raising CPL, supporting 30% month-over-month growth goals']
+  },
+  {
+    kicker: 'Client Sites · CRO', title: 'Conversion rate lift of 18% across 35+ campaigns',
+    teaser: 'Structured A/B testing, landing page speed, and UX fixes across client websites.',
+    metric: '+18%', metricLabel: 'Avg. conversion lift',
+    challenge: 'Paid traffic was not converting because landing pages were slow and messaging did not match the ads.',
+    strategy: 'Landing page speed and UX optimization, plus messaging alignment across 11+ client websites.',
+    results: ['Average conversion rate lift of 18% across 35+ campaigns', 'Bounce rates reduced by 25–40%', 'Client retention at 92%']
+  }
+];
+
+/* =====================================================================
+   CAREER DATA: fill people and stories in the next session.
+   ===================================================================== */
+const EXPERIENCE = [
+  {
+    role: 'Paid Media Manager & Data Analytics + AI Solutions',
+    company: 'Edkent Media', type: 'Full-time · Remote, Canada',
+    dates: 'Mar 2021 – Present · 5 yrs 9 mos',
+    summary: 'End-to-end growth strategy, AI-driven analytics, and automation for high-growth SaaS and B2B clients.',
+    bullets: [
+      'Own end-to-end growth strategy across Google Ads, Meta Ads, and LinkedIn Ads, driving pipeline and revenue for global SaaS clients.',
+      'Lead AI-driven performance marketing for SaaS and B2B2C clients across global markets, improving campaign efficiency and decision speed.',
+      'Built automated Looker Studio and BI reporting workflows, cutting manual reporting time by 60%+ and improving data accuracy.',
+      'Improved attribution accuracy through A/B testing and analytics setups, giving clear channel-to-revenue visibility.',
+      'Reduced campaign testing time by 40% using AI-assisted analysis.',
+      'Built a custom AI research automation tool with Google AI Studio, cutting campaign research time by about 70%.',
+      'Drove client retention above 95% through measurable performance gains and account growth.'
+    ],
+    tools: 'Google Ads, Meta Ads, LinkedIn, Looker Studio, GA4, GTM, Google AI Studio, Python, Excel, ChatGPT, Gemini',
+    people: { ceo: '', manager: '', team: '', clients: '', stakeholders: '' },
+    stories: []
+  },
+  {
+    role: 'Paid Media & Conversion Optimization Manager',
+    company: 'Coscom (Digital Agency)', type: 'Full-time · On-site, Mumbai',
+    dates: 'Feb 2019 – Jul 2021 · 2 yrs 6 mos',
+    summary: 'Full-funnel paid media and CRO for 10+ clients at the same time.',
+    bullets: [
+      'Achieved 400% ROAS through strategic campaign optimization on Google Ads, well above industry benchmarks.',
+      'Improved conversion rates through structured A/B testing and ROI audits, raising campaign efficiency by 35%.',
+      'Reduced bounce rates by 25–40% by optimizing landing page speed and UX across 11+ client websites.',
+      'Delivered CRO-driven improvements across 35+ paid campaigns, with an average conversion rate lift of 18%.',
+      'Increased client retention to 92% through performance-focused delivery and clear communication.'
+    ],
+    tools: 'Google Ads, Meta Ads, Google Analytics, Looker Studio, SEMrush, Hotjar, Unbounce, WordPress, HTML/CSS basics',
+    people: { ceo: '', manager: '', team: '', clients: '', stakeholders: '' },
+    stories: []
+  },
+  {
+    role: 'Paid Media Campaign Manager',
+    company: 'Paradigm Realty (Real Estate Developer)', type: 'Full-time · On-site, Mumbai',
+    dates: 'Oct 2017 – Jan 2019 · 1 yr 4 mos',
+    summary: 'High-intent lead generation for premium real estate projects.',
+    bullets: [
+      'Generated $3.28 million in sales within two months through high-intent paid media and lead nurturing.',
+      'Delivered 120+ qualified site visits in a single month, setting new company records for lead volume and quality.',
+      'Reduced cost per site visit by 35% while scaling campaign volume.',
+      'Increased campaign profitability through bid and creative optimization, with a 32% margin improvement.',
+      'Reduced conversion lag through follow-up and remarketing, improving sales team efficiency.'
+    ],
+    tools: 'Google Ads, Meta Ads, LinkedIn Ads, Google Analytics, HubSpot, Excel, Salesforce CRM',
+    people: { ceo: '', manager: '', team: '', clients: '', stakeholders: '' },
+    stories: []
+  },
+  {
+    role: 'Performance Marketing Specialist',
+    company: 'AdoROI Tech Ventures Pvt. Ltd. (SaaS / Tech)', type: 'Full-time · On-site, Mumbai',
+    dates: 'Aug 2016 – Aug 2017 · 1 yr 1 mo',
+    summary: 'Lead generation and CAC efficiency for B2B SaaS products.',
+    bullets: [
+      'Reduced cost per lead by 22% while keeping lead quality high.',
+      'Managed budgets with clear ROI accountability across Google and Meta.',
+      'Improved assisted conversions through cross-channel attribution and retargeting.',
+      'Scaled campaigns without increasing CPL, supporting 30% month-over-month growth goals.'
+    ],
+    tools: 'Google Ads, Meta Ads, Google Analytics, Excel, Google Data Studio, Mixpanel',
+    people: { ceo: '', manager: '', team: '', clients: '', stakeholders: '' },
+    stories: []
+  },
+  {
+    role: 'Paid Search & SEO Specialist',
+    company: 'Infinium Digital Pvt. Ltd. (formerly Kilobytes Technologies)', type: 'Full-time · On-site, Mumbai',
+    dates: 'Mar 2013 – Jun 2016 · 3 yrs 4 mos',
+    summary: 'Paid search and organic SEO for 25+ small business and enterprise clients.',
+    bullets: [
+      'Improved paid search CTR by 28% and Quality Scores by 2–3 points through keyword restructuring and ad copy work.',
+      'Reduced average CPC by 18–25% while maintaining impression share across client accounts.',
+      'Moved 30+ keywords into the top 10 organic results through on-page and technical SEO.',
+      'Drove 40% year-over-year organic traffic growth for top clients through SEO audits and content optimization.',
+      'Delivered accurate performance reports with 98%+ client satisfaction.',
+      'Earned Google Ads and Google Analytics certifications.'
+    ],
+    tools: 'Google Ads (Search, Display), Google Analytics, SEMrush, Ahrefs, Google Search Console, Screaming Frog, Yoast SEO, WordPress',
+    people: { ceo: '', manager: '', team: '', clients: '', stakeholders: '' },
+    stories: []
+  }
+];
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function monthsBetween(startStr, endStr){
+  const s = new Date(startStr), e = endStr ? new Date(endStr) : new Date();
+  return Math.max(0, (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()));
+}
+function yrsText(startStr, endStr){
+  const m = monthsBetween(startStr, endStr), y = Math.floor(m / 12), r = m % 12;
+  return r ? `${y} yrs ${r} mos` : `${y} yrs`;
+}
+function yrsNum(startStr, endStr){ return monthsBetween(startStr, endStr) / 12; }
+
+function countUp(el, to, dur = 1400, decimals = 1, suffix = ''){
+  const s = performance.now();
+  const f = () => {
+    const p = Math.min(1, (performance.now() - s) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = (to * e).toFixed(decimals) + suffix;
+    if (p < 1) requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+
+/* =====================================================================
+   WIRING: contact links, year
+   ===================================================================== */
+(function wireContacts(){
+  const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi Shankar, I'd like a free ad audit.")}`;
+  ['waBtn','waBtn2'].forEach(id => document.getElementById(id).href = wa);
+  ['callBtn','callBtn2'].forEach(id => document.getElementById(id).href = `tel:${CONFIG.phone}`);
+  document.getElementById('emailBtn').href = `mailto:${CONFIG.email}`;
+  document.getElementById('emailText').textContent = CONFIG.email;
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+
+/* Show a helpful note if the photo file is missing */
+(function photoCheck(){
+  const img = document.querySelector('#headshotCard img');
+  const missing = document.getElementById('photoMissing');
+  img.addEventListener('error', () => missing.classList.remove('hidden'));
+  img.addEventListener('load', () => missing.classList.add('hidden'));
+})();
+
+/* =====================================================================
+   COMMAND CENTER: animated rating bars
+   ===================================================================== */
+function renderBars(list, mount){
+  mount.innerHTML = list.map(item => `
+    <div class="bar-row" data-score="${item.score}">
+      <div class="flex justify-between items-baseline gap-2">
+        <span class="text-[13px] font-bold text-navy truncate">${esc(item.name)}</span>
+        <span class="score">0.0</span>
+      </div>
+      <div class="bar-track mt-1"><div class="bar-fill"></div></div>
+    </div>`).join('');
+}
+function animateBars(container){
+  container.querySelectorAll('.bar-row').forEach((row, i) => {
+    const s = parseFloat(row.dataset.score);
+    setTimeout(() => {
+      row.querySelector('.bar-fill').style.width = (s * 10) + '%';
+      countUp(row.querySelector('.score'), s, 1400, 1);
+    }, i * 120);
+  });
+}
+renderBars(PLATFORMS, document.getElementById('platformList'));
+renderBars(CAPS, document.getElementById('capList'));
+
+(function barsObserver(){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { animateBars(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('[data-animate]').forEach(el => io.observe(el));
+})();
+
+/* =====================================================================
+   TAGS, JOURNEY, CASES
+   ===================================================================== */
+document.querySelectorAll('[data-tags]').forEach(el => {
+  JSON.parse(el.dataset.tags).forEach(t => {
+    const s = document.createElement('span');
+    s.className = 'tag'; s.textContent = t; el.appendChild(s);
+  });
+});
+
+(function renderJourney(){
+  const list = document.getElementById('journeyList');
+  EXPERIENCE.forEach((job, i) => {
+    const p = job.people || {};
+    const row = (label, val) => `
+      <div class="flex flex-col sm:flex-row sm:gap-3 py-2 border-b border-blue-100 last:border-0 text-sm">
+        <span class="sm:w-44 shrink-0 font-bold text-navy">${label}</span>
+        <span>${val ? esc(val) : `<span class="text-blue-600 italic">Add in next session</span>`}</span>
+      </div>`;
+    const stories = job.stories && job.stories.length
+      ? job.stories.map(s => `
+          <div class="card p-5 mt-3 border-l-4 border-l-flagred">
+            <p class="font-bold text-navy">${esc(s.title)}</p>
+            <p class="text-sm mt-2"><span class="font-bold text-navy">Challenge:</span> ${esc(s.challenge)}</p>
+            <p class="text-sm mt-2"><span class="font-bold text-navy">How I achieved it:</span> ${esc(s.actions)}</p>
+            <p class="text-sm mt-2"><span class="font-bold text-flagred">Result:</span> ${esc(s.result)}</p>
+          </div>`).join('')
+      : `<div class="todo">＋ Detailed achievement stories (Challenge → How I achieved it → Result) will be added next session.</div>`;
+
+    const el = document.createElement('div');
+    el.className = 'card reveal overflow-hidden';
+    el.innerHTML = `
+      <details ${i === 0 ? 'open' : ''}>
+        <summary class="p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-flagred">${esc(job.dates)}</p>
+            <h3 class="text-xl md:text-2xl font-bold mt-1">${esc(job.role)}</h3>
+            <p class="text-sm font-bold text-flagblue mt-1">${esc(job.company)} · <span class="font-normal text-body">${esc(job.type)}</span></p>
+          </div>
+          <span class="chev text-flagred text-xl transition">▾</span>
+        </summary>
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-body leading-relaxed">${esc(job.summary)}</p>
+          <h4 class="font-bold mt-6 mb-2">Key achievements</h4>
+          <ul class="space-y-2.5">
+            ${job.bullets.map(b => `<li class="flex gap-3 text-sm"><span class="text-flagred font-bold">✓</span><span>${esc(b)}</span></li>`).join('')}
+          </ul>
+          <h4 class="font-bold mt-6 mb-1">People & team</h4>
+          <div class="rounded-xl bg-blue-50 border border-blue-100 px-4">
+            ${row('CEO / Leadership', p.ceo)}
+            ${row('Direct manager', p.manager)}
+            ${row('Team I managed', p.team)}
+            ${row('Clients / accounts', p.clients)}
+            ${row('Key stakeholders', p.stakeholders)}
+          </div>
+          <h4 class="font-bold mt-6">Achievement stories</h4>
+          ${stories}
+          <p class="text-xs text-body mt-6"><span class="font-bold text-navy">Tools:</span> ${esc(job.tools)}</p>
+        </div>
+      </details>`;
+    list.appendChild(el);
+  });
+})();
+
+(function buildCases(){
+  const grid = document.getElementById('caseGrid');
+  CASES.forEach((c, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card p-7 text-left tilt reveal group border-t-4 border-t-flagred';
+    card.setAttribute('data-tilt', '');
+    card.innerHTML = `
+      <p class="text-flagred text-xs font-bold uppercase tracking-widest">${c.kicker}</p>
+      <h3 class="text-xl font-bold mt-2 pr-6">${c.title}</h3>
+      <p class="text-sm mt-3">${c.teaser}</p>
+      <div class="mt-6 flex items-end justify-between">
+        <div><p class="metric text-3xl">${c.metric}</p><p class="text-xs text-body">${c.metricLabel}</p></div>
+        <span class="text-sm font-bold text-flagblue group-hover:translate-x-1 transition">View story →</span>
+      </div>`;
+    card.addEventListener('click', () => openModal(i));
+    grid.appendChild(card);
+  });
+})();
+
+/* =====================================================================
+   MODAL
+   ===================================================================== */
+const modal = document.getElementById('modal');
+function openModal(i){
+  const c = CASES[i];
+  document.getElementById('modalKicker').textContent = c.kicker;
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalBody').innerHTML = `
+    <div><p class="text-xs font-bold text-flagblue uppercase tracking-wider">1 · Challenge</p><p class="mt-1.5 text-navy">${c.challenge}</p></div>
+    <div><p class="text-xs font-bold text-flagblue uppercase tracking-wider">2 · Strategy</p><p class="mt-1.5 text-navy">${c.strategy}</p></div>
+    <div><p class="text-xs font-bold text-flagred uppercase tracking-wider">3 · Exact Results</p>
+      <ul class="mt-2 space-y-2">${c.results.map(r => `<li class="flex gap-2"><span class="text-flagred font-bold">✓</span><span class="text-navy">${r}</span></li>`).join('')}</ul>
+    </div>
+    <div class="pt-2"><a href="#contact" class="btn-primary inline-block rounded-xl px-5 py-3 text-sm" onclick="closeModal()">Discuss a similar plan →</a></div>`;
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  requestAnimationFrame(() => { modal.classList.add('open'); modal.style.opacity = 1; });
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalClose').focus();
+}
+function closeModal(){
+  modal.classList.remove('open'); modal.style.opacity = 0;
+  setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 250);
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+/* =====================================================================
+   FOOTPRINT MAP (d3 + world-atlas)
+   - Animated sequence: Mumbai blinks, route to Toronto, then North America
+   - Drag with mouse or touch to pan (Mumbai is always reachable)
+   - +/− and Reset buttons, plus region chips
+   ===================================================================== */
+(function footprint(){
+  if (!window.d3 || !window.topojson) return;
+  const W = 1000, H = 500;
+  const svg = d3.select('#mapSvg');
+  const g = d3.select('#mapG');
+  const landG = d3.select('#landG');
+  const routeG = d3.select('#routeG');
+  const pinG = d3.select('#pinG');
+  const projection = d3.geoNaturalEarth1().fitExtent([[14, 14], [W - 14, H - 14]], { type: 'Sphere' });
+  const path = d3.geoPath(projection);
+
+  const view = { k: 1, x: W / 2, y: H / 2 };
+  const MIN_K = 1, MAX_K = 8;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pinRefs = [];
+
+  function applyView(){
+    g.attr('transform', `translate(${W / 2 - view.k * view.x},${H / 2 - view.k * view.y}) scale(${view.k})`);
+    pinRefs.forEach(p => {
+      const [x, y] = p.xy;
+      p.core.attr('r', p.r / view.k).attr('stroke-width', 1.5 / view.k);
+      p.ring.attr('r', p.r * 2 / view.k);
+      p.label.attr('font-size', p.fs / view.k).attr('stroke-width', 3 / view.k)
+        .attr('x', x + p.dx / view.k).attr('y', y + p.dy / view.k);
+    });
+    routeG.selectAll('path.route').attr('stroke-width', 2.2 / view.k);
+  }
+
+  function focusTo(lon, lat, k, dur = 1400){
+    svg.interrupt('view');
+    const [x, y] = projection([lon, lat]);
+    const from = { ...view };
+    const target = { k: clamp(k, MIN_K, MAX_K), x, y };
+    svg.transition('view').duration(dur).ease(d3.easeCubicInOut).tween('view', () => {
+      const ik = d3.interpolateNumber(from.k, target.k);
+      const ix = d3.interpolateNumber(from.x, target.x);
+      const iy = d3.interpolateNumber(from.y, target.y);
+      return t => { view.k = ik(t); view.x = ix(t); view.y = iy(t); applyView(); };
+    });
+  }
+
+  function zoomBy(f){
+    svg.interrupt('view');
+    view.k = clamp(view.k * f, MIN_K, MAX_K);
+    applyView();
+  }
+  function resetView(){
+    svg.interrupt('view');
+    const from = { ...view }, target = { k: 1, x: W / 2, y: H / 2 };
+    svg.transition('view').duration(900).ease(d3.easeCubicInOut).tween('view', () => {
+      const ik = d3.interpolateNumber(from.k, target.k);
+      const ix = d3.interpolateNumber(from.x, target.x);
+      const iy = d3.interpolateNumber(from.y, target.y);
+      return t => { view.k = ik(t); view.x = ix(t); view.y = iy(t); applyView(); };
+    });
+  }
+
+  /* Drag to pan */
+  let dragging = false, startX = 0, startY = 0, startVX = 0, startVY = 0;
+  svg.on('pointerdown', event => {
+    dragging = true;
+    svg.interrupt('view');
+    startX = event.clientX; startY = event.clientY;
+    startVX = view.x; startVY = view.y;
+    svg.node().setPointerCapture(event.pointerId);
+    svg.classed('dragging', true);
+  });
+  svg.on('pointermove', event => {
+    if (!dragging) return;
+    const rect = svg.node().getBoundingClientRect();
+    const sx = W / rect.width, sy = H / rect.height;
+    view.x = clamp(startVX - (event.clientX - startX) * sx / view.k, 0, W);
+    view.y = clamp(startVY - (event.clientY - startY) * sy / view.k, 0, H);
+    applyView();
+  });
+  const endDrag = () => { dragging = false; svg.classed('dragging', false); };
+  svg.on('pointerup', endDrag);
+  svg.on('pointercancel', endDrag);
+  svg.on('pointerleave', endDrag);
+
+  document.getElementById('zoomIn').addEventListener('click', () => zoomBy(1.6));
+  document.getElementById('zoomOut').addEventListener('click', () => zoomBy(1 / 1.6));
+  document.getElementById('zoomReset').addEventListener('click', resetView);
+
+  function addPin(cfg){
+    const xy = projection([cfg.lon, cfg.lat]);
+    const grp = pinG.append('g').attr('opacity', cfg.hidden ? 0 : 1);
+    const ring = grp.append('circle')
+      .attr('cx', xy[0]).attr('cy', xy[1]).attr('fill', cfg.color).attr('opacity', .25)
+      .attr('class', 'pin-ring');
+    const core = grp.append('circle')
+      .attr('cx', xy[0]).attr('cy', xy[1]).attr('fill', cfg.color).attr('stroke', '#FFFFFF');
+    const label = grp.append('text').attr('class', 'pin-label')
+      .attr('text-anchor', cfg.anchor || 'start').text(cfg.label);
+    const ref = { xy, core, ring, label, r: cfg.r || 5, fs: cfg.fs || 11, dx: cfg.dx ?? 8, dy: cfg.dy ?? 4, grp, id: cfg.id };
+    pinRefs.push(ref);
+    return ref;
+  }
+
+  function drawRoute(a, b, color, dur = 1600){
+    const d = path({ type: 'LineString', coordinates: [[a.lon, a.lat], [b.lon, b.lat]] });
+    const el = routeG.append('path').attr('class', 'route').attr('d', d)
+      .attr('fill', 'none').attr('stroke', color).attr('stroke-linecap', 'round');
+    const L = el.node().getTotalLength();
+    el.attr('stroke-dasharray', L).attr('stroke-dashoffset', L)
+      .transition().duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0);
+    return el;
+  }
+
+  function setDetail(region){
+    document.getElementById('regionDetail').innerHTML = `
+      <p class="font-bold text-navy">${region.name}${region.cities && region.cities !== 'Province' && region.cities !== 'USA' ? ' · ' + region.cities : ''}</p>
+      <p class="text-body mt-1">Years in this market: <span class="font-bold text-flagred">${yrsText(region.start, null)}</span> (since ${new Date(region.start).toLocaleString('en-US', { month: 'short', year: 'numeric' })})</p>`;
+  }
+  function setChips(activeId){
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.id === activeId));
+  }
+
+  /* Land outlines */
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world => {
+    const countries = topojson.feature(world, world.objects.countries).features;
+    landG.selectAll('path').data(countries).join('path')
+      .attr('d', path)
+      .attr('class', d => d.id === '356' ? 'land-in' : (d.id === '124' || d.id === '840') ? 'land-na' : 'land');
+    applyView();
+  }).catch(() => {
+    document.getElementById('regionDetail').innerHTML = '<span class="text-body">Map data could not load. Check your connection and refresh.</span>';
+  });
+
+  /* Pins */
+  const mumbai = addPin({ id: 'mumbai', lon: 72.88, lat: 19.07, color: '#B22234', r: 7, fs: 14, dx: 12, dy: 5, anchor: 'start',
+    label: `Mumbai · ${yrsText(JOURNEY.india.start, JOURNEY.india.end)}` });
+  const toronto = addPin({ id: 'toronto', lon: -79.38, lat: 43.65, color: '#B22234', r: 6, fs: 13, dx: -10, dy: -8, anchor: 'end', hidden: true,
+    label: `Toronto · ${yrsText(JOURNEY.canada.start, null)}` });
+  const ca = {}, usRefs = {};
+  REGIONS.forEach(r => {
+    const isCa = r.cls === 'ca';
+    const isNY = r.id === 'ny';
+    const pin = addPin({
+      id: r.id, lon: r.lon, lat: r.lat, color: isCa ? '#2563EB' : '#0A3161',
+      r: 4.5, fs: 11, hidden: true,
+      dx: isNY ? 8 : -8, dy: r.id === 'detroit' ? -6 : 4,
+      anchor: isNY ? 'start' : 'end', label: r.name
+    });
+    if (isCa) ca[r.id] = pin; else usRefs[r.id] = pin;
+  });
+  applyView();
+
+  /* Chips */
+  const chipRow = document.getElementById('chipRow');
+  const chipDefs = [
+    { id: 'mumbai', label: 'Mumbai', lon: 72.88, lat: 19.07, k: 5, detail: () => {
+      document.getElementById('regionDetail').innerHTML = `
+        <p class="font-bold text-navy">Mumbai, India</p>
+        <p class="text-body mt-1">Years working in Mumbai: <span class="font-bold text-flagred">${yrsText(JOURNEY.india.start, JOURNEY.india.end)}</span> (2013 – 2021)</p>`; } },
+    { id: 'canada', label: 'Canada overview', lon: -96, lat: 50, k: 2.3, detail: () => {
+      document.getElementById('regionDetail').innerHTML = `
+        <p class="font-bold text-navy">Canada</p>
+        <p class="text-body mt-1">Years working with Canadian clients and agencies: <span class="font-bold text-flagred">${yrsText(JOURNEY.canada.start, null)}</span> (since Mar 2021)</p>`; } },
+    ...REGIONS.map(r => ({ id: r.id, label: r.name, lon: r.lon, lat: r.lat, k: r.cls === 'ca' ? 4.2 : 3.6, region: r })),
+    { id: 'usa', label: 'USA cities', lon: -82, lat: 39, k: 3.4, detail: () => {
+      document.getElementById('regionDetail').innerHTML = `
+        <p class="font-bold text-navy">USA · New York, Detroit, Atlanta</p>
+        <p class="text-body mt-1">Years in the US market: <span class="font-bold text-flagred">${yrsText(JOURNEY.canada.start, null)}</span> (since Mar 2021)</p>`; } }
+  ];
+  chipRow.innerHTML = chipDefs.map(c => `<button class="chip" data-id="${c.id}">${c.label}</button>`).join('');
+  chipRow.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const def = chipDefs.find(c => c.id === btn.dataset.id);
+      setChips(def.id);
+      focusTo(def.lon, def.lat, def.k, 1200);
+      if (def.region) setDetail(def.region);
+      else def.detail();
+    });
+  });
+
+  /* Stat counters */
+  document.getElementById('statIndia').textContent = yrsText(JOURNEY.india.start, JOURNEY.india.end);
+  document.getElementById('statCanada').textContent = yrsText(JOURNEY.canada.start, null);
+  document.getElementById('statUS').textContent = yrsText(JOURNEY.canada.start, null);
+
+  /* Sequence: Mumbai blinks, route to Toronto, zoom to North America, reveal US regions */
+  function playSequence(){
+    mumbai.core.classed('blink', true);
+    setTimeout(() => mumbai.core.classed('blink', false), 2600);
+
+    setTimeout(() => {
+      drawRoute({ lon: 72.88, lat: 19.07 }, { lon: -79.38, lat: 43.65 }, '#B22234', 1700);
+      toronto.grp.transition().duration(600).attr('opacity', 1);
+    }, 1100);
+
+    setTimeout(() => {
+      focusTo(-96, 50, 2.3, 1500);
+      Object.values(ca).forEach((p, i) => p.grp.transition().delay(i * 120).duration(500).attr('opacity', 1));
+    }, 3000);
+
+    setTimeout(() => {
+      REGIONS.filter(r => r.cls === 'us').forEach((r, i) => {
+        drawRoute({ lon: -79.38, lat: 43.65 }, { lon: r.lon, lat: r.lat }, '#2563EB', 900);
+        usRefs[r.id].grp.transition().delay(300 + i * 150).duration(500).attr('opacity', 1);
+      });
+      setChips('canada');
+    }, 4700);
+  }
+
+  const card = document.querySelector('#mapSvg').closest('.card');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { playSequence(); io.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  io.observe(card);
+
+  setDetail(REGIONS[0]);
+})();
+
+/* =====================================================================
+   BACKGROUND CANVAS: time-series bars, growth curve, $ and ↗ symbols,
+   progress rings, faint map dots. Lightweight 2D (no Three.js).
+   ===================================================================== */
+(function bgCanvas(){
+  const c = document.getElementById('bg');
+  const ctx = c.getContext('2d');
+  let W = 0, H = 0;
+  const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  resize();
+  addEventListener('resize', resize);
+
+  const SYMS = ['$', '↗', '%', 'ROAS', 'CTR', 'CPL', '▲', 'CPA', 'ROI', '$$', '↑'];
+  const symbols = Array.from({ length: 28 }, () => ({
+    x: Math.random(), y: Math.random(), s: SYMS[Math.floor(Math.random() * SYMS.length)],
+    size: 12 + Math.random() * 14, speed: 0.00003 + Math.random() * 0.00005,
+    a: 0.08 + Math.random() * 0.12, ph: Math.random() * 6.28
+  }));
+  const dots = Array.from({ length: 260 }, () => ({ x: Math.random(), y: Math.random(), ph: Math.random() * 6.28 }));
+  const rings = [ { x: .12, y: .3, r: 36 }, { x: .88, y: .72, r: 44 }, { x: .8, y: .18, r: 28 } ];
+  const BARS = 30;
+  const t0 = performance.now();
+  let running = true;
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(draw); });
+
+  function draw(now){
+    if (!running) return;
+    requestAnimationFrame(draw);
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    dots.forEach(d => {
+      const a = 0.04 + 0.05 * (0.5 + 0.5 * Math.sin(t * 1.2 + d.ph));
+      ctx.fillStyle = `rgba(37,99,235,${a})`;
+      ctx.beginPath(); ctx.arc(d.x * W, d.y * H, 1.6, 0, 6.283); ctx.fill();
+    });
+
+    const bw = W / BARS;
+    for (let i = 0; i < BARS; i++) {
+      const trend = 0.25 + 0.65 * (i / BARS);
+      const h = H * 0.22 * trend * (0.6 + 0.4 * Math.sin(t * 0.9 + i * 0.45));
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(178,34,52,0.08)' : 'rgba(37,99,235,0.09)';
+      ctx.fillRect(i * bw + 4, H - h, bw - 8, h);
+    }
+
+    const p = (t % 12) / 12;
+    const steps = 80, head = Math.floor(steps * p);
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(37,99,235,0.22)'; ctx.beginPath();
+    let hx = 0, hy = 0;
+    for (let i = 0; i <= head; i++) {
+      const q = i / steps;
+      const x = W * (0.04 + 0.92 * q);
+      const y = H * (0.82 - 0.6 * q - 0.04 * Math.sin(q * 9 + t * 0.3));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      hx = x; hy = y;
+    }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(178,34,52,0.45)';
+    ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 6.283); ctx.fill();
+
+    rings.forEach((rg, i) => {
+      const cx = rg.x * W, cy = rg.y * H;
+      const sweep = (0.55 + 0.35 * Math.sin(t * 0.7 + i)) * 6.283;
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(10,49,97,0.07)'; ctx.beginPath(); ctx.arc(cx, cy, rg.r, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = i % 2 ? 'rgba(37,99,235,0.2)' : 'rgba(178,34,52,0.2)';
+      ctx.beginPath(); ctx.arc(cx, cy, rg.r, -1.57, -1.57 + sweep); ctx.stroke();
+    });
+
+    symbols.forEach(s => {
+      s.y -= s.speed * 16;
+      if (s.y < -0.05) { s.y = 1.05; s.x = Math.random(); }
+      const a = s.a * (0.6 + 0.4 * Math.sin(t + s.ph));
+      ctx.font = `800 ${s.size}px Inter, sans-serif`;
+      ctx.fillStyle = `rgba(10,49,97,${a})`;
+      ctx.fillText(s.s, s.x * W, s.y * H);
+    });
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* =====================================================================
+   3D TILT + SHEEN on cards
+   ===================================================================== */
+(function tiltCards(){
+  const MAX = 9;
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', `${px * 100}%`);
+      el.style.setProperty('--my', `${py * 100}%`);
+      el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * MAX}deg) rotateY(${(px - 0.5) * MAX}deg) translateZ(6px)`;
+    });
+    const reset = () => { el.style.transform = ''; el.classList.remove('active'); };
+    el.addEventListener('pointerleave', reset);
+    el.addEventListener('pointerup', () => setTimeout(reset, 400));
+    el.addEventListener('pointerdown', () => el.classList.add('active'));
+  });
+})();
+
+/* =====================================================================
+   REVEAL ON SCROLL
+   ===================================================================== */
+(function reveal(){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* =====================================================================
+   LEAD FORM (AJAX to FormSubmit, stays on this page, no redirect)
+   ===================================================================== */
+(function leadForm(){
+  const form = document.getElementById('leadForm');
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('formError');
+  const thanks = document.getElementById('thankYou');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.classList.add('hidden');
+    const email = form.email.value.trim();
+    if (!form.name.value.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
+      err.textContent = 'Please enter your name and a valid work email.';
+      err.classList.remove('hidden');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+	  const res = await fetch(CONFIG.formEndpoint, {
+		method: 'POST',
+		headers: { 'Accept': 'application/json' },
+		body: new FormData(form)
+	  });
+	  const json = await res.json();
+	  if (!res.ok || !json.success) throw new Error(json.message || 'Request failed');
+	  thanks.classList.remove('hidden'); thanks.classList.add('flex');
+	  form.reset();
+	} catch (ex) {
+	  err.textContent = 'Something went wrong. Please try again or message me on WhatsApp.';
+	  err.classList.remove('hidden');
+	}
+  });
+
+  document.getElementById('resetForm').addEventListener('click', () => {
+    thanks.classList.add('hidden'); thanks.classList.remove('flex');
+  });
+})();
+</script>
 </body>
 </html>
